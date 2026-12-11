@@ -33,6 +33,7 @@ class SettingsFragment : PreferenceFragmentCompat() {
         const val PASSWORD_CHANGE_PREFERENCE = "password"
         const val ALLOW_LOWER_PREFERENCE = "allow_lower"
         const val PLAY_SOUND_PREVIEW_PREFERENCE = "play_sound_preview"
+        const val DISABLE_NOTIFICATION_TAP_PREFERENCE = "disable_notification_tap"
         const val GITHUB_STAR_PREFERENCE = "github_star"
         const val DONATE_PREFERENCE = "donate"
         const val VERSION_PREFERENCE = "version"
@@ -46,16 +47,23 @@ class SettingsFragment : PreferenceFragmentCompat() {
     private lateinit var passwordProtected: SwitchPreferenceCompat
     private lateinit var passwordChange: Preference
     private lateinit var shouldAllowLower: SwitchPreferenceCompat
+    private lateinit var disableNotificationTap: SwitchPreferenceCompat
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         setPreferencesFromResource(R.xml.root_preferences, rootKey)
         initializeEncryptedPrefs()
 
         shouldAllowLower = findPreference(ALLOW_LOWER_PREFERENCE)!!
+        disableNotificationTap = findPreference(DISABLE_NOTIFICATION_TAP_PREFERENCE)!!
         passwordChange = findPreference(PASSWORD_CHANGE_PREFERENCE)!!
         passwordProtected = findPreference(PASSWORD_PROTECTED_PREFERENCE)!!
 
         shouldAllowLower.setOnPreferenceChangeListener { preferences, _ ->
+            VolumeService.start(preferences.context)
+            true
+        }
+
+        disableNotificationTap.setOnPreferenceChangeListener { preferences, _ ->
             VolumeService.start(preferences.context)
             true
         }

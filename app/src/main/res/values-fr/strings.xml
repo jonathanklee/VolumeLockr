@@ -27,6 +27,9 @@
     <string name="lock_all">Tout verrouiller</string>
     <string name="unlock_all">Tout déverrouiller</string>
     <string name="locked_subtitle">%1$d de %2$d verrouillé(s)</string>
+    <string name="notification_header">Notification</string>
+    <string name="disable_notification_tap">Désactiver l\'appui sur la notification</string>
+    <string name="disable_notification_tap_summary">Ne pas ouvrir l\'application quand on appuie sur la notification</string>
     <string name="allow_lower_summary">Autoriser le système à baisser le volume en dessous du niveau verrouillé</string>
     <string name="password_protected_summary">Demander un mot de passe pour modifier les paramètres de verrouillage</string>
     <string name="change_password_summary">Définir ou mettre à jour le mot de passe de déverrouillage</string>

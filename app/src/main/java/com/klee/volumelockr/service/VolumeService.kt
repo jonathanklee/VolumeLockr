@@ -24,6 +24,7 @@ import androidx.preference.PreferenceManager
 import com.klee.volumelockr.R
 import com.klee.volumelockr.ui.MainActivity
 import com.klee.volumelockr.ui.SettingsFragment.Companion.ALLOW_LOWER_PREFERENCE
+import com.klee.volumelockr.ui.SettingsFragment.Companion.DISABLE_NOTIFICATION_TAP_PREFERENCE
 import com.klee.volumelockr.ui.Volume
 
 class VolumeService : Service() {
@@ -112,11 +113,15 @@ class VolumeService : Service() {
 
         mMode = Settings.Global.getInt(contentResolver, MODE_RINGER_SETTING)
 
-        if (mIsForegroundStartPending && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+        if (shouldRefreshNotification() && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             tryShowNotification()
         }
 
         return START_STICKY
+    }
+
+    private fun shouldRefreshNotification(): Boolean {
+        return mIsForegroundStartPending || mVolumeLock.isNotEmpty()
     }
 
     fun getVolumes(): List<Volume> = mVolumeProvider.getVolumes()
@@ -310,14 +315,22 @@ class VolumeService : Service() {
             .setContentTitle(NOTIFICATION_TITLE)
             .setContentText(NOTIFICATION_DESCRIPTION)
             .setSmallIcon(R.drawable.ic_volumelockr_foreground)
-            .setContentIntent(createNotificationContentIntent())
             .setOngoing(true)
+
+        if (!isNotificationTapDisabled()) {
+            builder.setContentIntent(createNotificationContentIntent())
+        }
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             builder.setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_IMMEDIATE)
         }
 
         return builder.build()
+    }
+
+    private fun isNotificationTapDisabled(): Boolean {
+        val sharedPreferences = PreferenceManager.getDefaultSharedPreferences(this)
+        return sharedPreferences.getBoolean(DISABLE_NOTIFICATION_TAP_PREFERENCE, false)
     }
 
     @RequiresApi(Build.VERSION_CODES.N)

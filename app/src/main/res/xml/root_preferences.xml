@@ -20,6 +20,16 @@
 
   </PreferenceCategory>
 
+  <PreferenceCategory app:title="@string/notification_header">
+
+    <SwitchPreferenceCompat
+        app:key="disable_notification_tap"
+        app:title="@string/disable_notification_tap"
+        app:summary="@string/disable_notification_tap_summary"
+        app:defaultValue="false" />
+
+  </PreferenceCategory>
+
   <PreferenceCategory app:title="@string/password_header">
 
     <SwitchPreferenceCompat

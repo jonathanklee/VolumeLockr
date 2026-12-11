@@ -32,6 +32,9 @@
     <string name="unlock_all">Unlock all</string>
     <string name="locked_subtitle">%1$d of %2$d locked</string>
 
+    <string name="notification_header">Notification</string>
+    <string name="disable_notification_tap">Disable notification tap</string>
+    <string name="disable_notification_tap_summary">Do not open the app when the notification is tapped</string>
     <string name="allow_lower_summary">Allow the system to lower the volume below the locked level</string>
     <string name="password_protected_summary">Require a password to change lock settings</string>
     <string name="change_password_summary">Set or update the unlock password</string>
