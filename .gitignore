@@ -3,3 +3,7 @@
 local.properties
 build/
 .kotlin/
+
+# Release signing (never commit)
+keystore.properties
+*.jks

@@ -5,6 +5,8 @@ plugins {
     id 'com.mikepenz.aboutlibraries.plugin'
 }
 
+def releaseKeystoreProperties = loadReleaseKeystoreProperties()
+
 android {
     compileSdk 36
     buildToolsVersion "30.0.3"
@@ -20,8 +22,25 @@ android {
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        if (releaseKeystoreProperties != null) {
+            release {
+                storeFile file(releaseKeystoreProperties['storeFile'])
+                storePassword releaseKeystoreProperties['storePassword']
+                keyAlias releaseKeystoreProperties['keyAlias']
+                keyPassword releaseKeystoreProperties['keyPassword']
+            }
+
+        }
+
+    }
+
     buildTypes {
         release {
+            if (releaseKeystoreProperties != null) {
+                signingConfig signingConfigs.release
+            }
+
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
@@ -58,4 +77,15 @@ dependencies {
     testImplementation libs.junit
     androidTestImplementation libs.ext.junit
     androidTestImplementation libs.espresso.core
+}
+
+def loadReleaseKeystoreProperties() {
+    def propertiesFile = rootProject.file('keystore.properties')
+    if (!propertiesFile.exists()) {
+        return null
+    }
+
+    def properties = new Properties()
+    propertiesFile.withInputStream { properties.load(it) }
+    return properties
 }
